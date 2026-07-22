@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chifaâ & Rayan — 19 Septembre 2026</title>
+<meta name="description" content="Vous êtes cordialement conviés à célébrer notre mariage — Chifaâ & Rayan, le 19 septembre 2026, Château de Saint Priest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{
+    font-family:"Slight";
+    src:url("assets/fonts/slight.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+
+  :root{
+    --cream:#FBF7F1;
+    --paper:#FFFDFB;
+    --ink:#2A211F;          /* script noir chaud */
+    --serif-ink:#4B3D39;    /* détails serif */
+    --taupe:#9B7E5B;        /* labels / or discret */
+    --gold:#B08C63;
+    --blush:#F1D1DB;        /* watermark rose */
+    --rose:#C87E8A;
+    --line:rgba(155,126,91,.30);
+
+    --script:"Slight","Cormorant Garamond",cursive;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --arabic:"Amiri",serif;
+
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --ink-wipe:cubic-bezier(.5,0,.15,1);
+
+    --pad-y:clamp(4.5rem,12vh,9rem);
+    --gutter:clamp(1.5rem,5vw,3rem);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);color:var(--serif-ink);background:var(--cream);
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+
+  /* ---------- Fond aquarelle atmosphérique ---------- */
+  .backdrop{position:fixed;inset:0;z-index:-3;overflow:hidden;background:var(--cream)}
+  .backdrop::before{
+    content:"";position:absolute;inset:-4%;
+    background:url("assets/chateau.jpg") center/cover no-repeat;
+    animation:kenburns 54s ease-in-out infinite alternate;transform-origin:58% 42%;
+  }
+  .backdrop::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 80% at 50% 8%, rgba(251,247,241,.22), rgba(251,247,241,.62) 46%, rgba(251,247,241,.80) 100%),
+      linear-gradient(180deg, rgba(251,247,241,.30), rgba(251,247,241,.55));
+  }
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+  /* voile qui s'intensifie sur les sections denses */
+  .veil{position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(75% 60% at 50% 50%, rgba(251,247,241,.86), rgba(251,247,241,0) 78%);}
+
+  /* ---------- Pétales ---------- */
+  .petals{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+  .petal{position:absolute;top:-6vh;width:13px;height:11px;background:var(--blush);
+    border-radius:70% 30% 65% 35%/60% 40% 60% 40%;opacity:.5;animation:fall linear infinite}
+  @keyframes fall{
+    0%{transform:translateY(-10vh) translateX(0) rotate(0);opacity:0}
+    12%{opacity:.6}88%{opacity:.45}
+    100%{transform:translateY(112vh) translateX(9vw) rotate(340deg);opacity:0}
+  }
+
+  /* ---------- Sections ---------- */
+  main{position:relative;z-index:1}
+  section{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:var(--pad-y) var(--gutter);text-align:center;
+    overflow:visible;
+  }
+  .wrap{position:relative;width:100%;max-width:780px;display:flex;flex-direction:column;align-items:center}
+
+  /* ---------- Watermark script rose (calque clippé, jamais le texte) ---------- */
+  .wm-layer{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .watermark{
+    position:absolute;
+    font-family:var(--script);color:var(--blush);
+    line-height:.8;white-space:nowrap;opacity:.55;
+    filter:blur(.3px);
+    transition:transform 1.6s var(--ease),opacity 1.6s ease;
+  }
+
+  /* ---------- Reveal : entrée douce (serif / éléments) ---------- */
+  .fx{opacity:0;transform:translateY(24px);filter:blur(6px);
+    transition:opacity 1s var(--ease),transform 1.1s var(--ease),filter 1s var(--ease);
+    transition-delay:calc(var(--i,0) * 130ms);will-change:opacity,transform,filter}
+  .visible .fx{opacity:1;transform:none;filter:blur(0)}
+
+  /* ---------- Reveal signature : calligraphie qui s'écrit ---------- */
+  /* insets négatifs = la zone révélée déborde de la boîte -> les déliés ne sont JAMAIS coupés */
+  .script{
+    font-family:var(--script);color:var(--ink);font-weight:400;line-height:1.2;
+    -webkit-font-smoothing:antialiased;
+    padding:.12em .18em;
+    clip-path:inset(-0.5em 100% -0.6em -0.4em);
+    opacity:0;transform:translateY(10px);
+    transition:
+      clip-path 2s var(--ink-wipe),
+      opacity .7s ease,
+      transform 1.6s var(--ease);
+    transition-delay:calc(var(--i,0) * 240ms);
+    will-change:clip-path,opacity;
+  }
+  .visible .script{clip-path:inset(-0.5em -0.4em -0.6em -0.4em);opacity:1;transform:none}
+
+  /* ---------- Typo : petites capitales serif ---------- */
+  .caps{
+    font-family:var(--serif);font-weight:500;
+    font-variant-caps:small-caps;-webkit-font-feature-settings:"smcp";font-feature-settings:"smcp";
+    letter-spacing:.16em;color:var(--serif-ink);
+  }
+  .eyebrow{
+    font-family:var(--serif);font-weight:500;font-variant-caps:small-caps;
+    letter-spacing:.34em;text-transform:none;color:var(--taupe);
+    font-size:clamp(.95rem,2.4vw,1.2rem);
+  }
+  .flourish{display:flex;align-items:center;justify-content:center;gap:.85rem}
+  .flourish .l{width:52px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.7}
+  .flourish .l.r{background:linear-gradient(90deg,var(--gold),transparent)}
+  .flourish .d{width:5px;height:5px;border:1px solid var(--gold);transform:rotate(45deg);opacity:.85}
+
+  /* ================= 1. OUVERTURE ================= */
+  .hero .veil{background:radial-gradient(60% 48% at 50% 46%,rgba(251,247,241,.62),rgba(251,247,241,0) 74%)}
+  .bismillah{display:block;width:min(52%,220px);margin:0 auto;mix-blend-mode:multiply;opacity:.85;
+    filter:drop-shadow(0 2px 12px rgba(251,247,241,.7))}
+  .monogram{display:block;width:clamp(130px,26vw,180px);margin:2.4rem auto 0;
+    filter:drop-shadow(0 8px 26px rgba(42,33,31,.18))}
+  .hero .stack{display:flex;flex-direction:column;align-items:center;gap:0}
+
+  /* ================= 2. CONVIÉS ================= */
+  .invite .script{font-size:clamp(2.6rem,9.5vw,5.4rem)}
+
+  /* ================= 3. MARIÉS ================= */
+  .couple .eyebrow{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
+  .names{font-size:clamp(3.4rem,14vw,7rem);color:var(--ink)}
+  .names .amp{display:block;font-size:.6em;color:var(--gold);margin:.02em 0}
+
+  /* ================= 4. HADITH ================= */
+  .hadith .quote{
+    font-family:var(--serif);font-weight:500;font-variant-caps:small-caps;
+    letter-spacing:.06em;line-height:1.5;color:var(--serif-ink);
+    font-size:clamp(1.35rem,4vw,2.05rem);text-wrap:balance;max-width:20ch;
+  }
+  .hadith .attrib{margin-top:1.6rem;font-size:clamp(1rem,2.6vw,1.2rem);color:var(--taupe)}
+  .hadith .attrib .pbuh{font-family:var(--arabic);color:var(--serif-ink);font-size:1.2em}
+  .hadith .ar{font-family:var(--arabic);direction:rtl;color:var(--rose);
+    font-size:clamp(1.3rem,3.6vw,1.7rem);line-height:1.9;margin-top:1.8rem;max-width:26ch;text-wrap:balance}
+
+  /* ================= 5. SAVE THE DATE ================= */
+  .save .script{font-size:clamp(3rem,11vw,6.2rem)}
+  .save .date{font-size:clamp(1.5rem,4.6vw,2.35rem);letter-spacing:.14em;margin-top:1.4rem}
+  .venues{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,6vw,4rem);
+    margin-top:clamp(2.4rem,6vw,3.6rem);width:100%;max-width:640px;
+  }
+  .venue{display:flex;flex-direction:column;gap:.35rem}
+  .venue .vlabel{font-variant-caps:small-caps;letter-spacing:.22em;color:var(--taupe);
+    font-weight:500;font-size:clamp(.95rem,2.4vw,1.12rem);margin-bottom:.15rem}
+  .venue .vtime{font-family:var(--serif);font-weight:500;color:var(--rose);
+    font-size:clamp(1.5rem,4.6vw,1.95rem);line-height:1;font-variant-numeric:tabular-nums;margin-bottom:.35rem}
+  .venue .vline{font-variant-caps:small-caps;letter-spacing:.1em;color:var(--serif-ink);
+    font-size:clamp(1rem,2.6vw,1.15rem);line-height:1.35}
+  .venue .vline.soft{color:var(--taupe)}
+
+  /* ================= 6. TIMELINE ================= */
+  .timeline .script{font-size:clamp(2.8rem,10.5vw,5.6rem);margin-bottom:clamp(2.4rem,6vw,3.6rem)}
+  .tl{list-style:none;width:100%;max-width:540px;text-align:left}
+  .tl-item{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.1rem,3vw,1.8rem);
+    padding:clamp(1rem,3vw,1.4rem) 0;align-items:baseline;border-top:1px solid var(--line)}
+  .tl-item:first-child{border-top:none}
+  .tl-time{font-family:var(--serif);font-weight:500;color:var(--rose);
+    font-size:clamp(1.15rem,3.2vw,1.35rem);letter-spacing:.05em;min-width:3.1em;
+    font-variant-numeric:tabular-nums}
+  .tl-body h3{font-family:var(--serif);font-weight:500;font-variant-caps:small-caps;
+    letter-spacing:.06em;color:var(--serif-ink);font-size:clamp(1.2rem,3.4vw,1.5rem);line-height:1.25}
+  .tl-body p{font-family:var(--serif);font-style:italic;color:var(--taupe);
+    font-size:clamp(.98rem,2.5vw,1.1rem);margin-top:.2rem}
+
+  /* ================= 7. RSVP ================= */
+  .rsvp .script{font-size:clamp(2.6rem,9.5vw,5rem);margin-bottom:clamp(1.8rem,4vw,2.4rem)}
+  .rsvp .lead{font-size:clamp(1.2rem,3.2vw,1.5rem);color:var(--serif-ink);
+    line-height:1.5;text-wrap:balance;max-width:34ch}
+  .rsvp .deadline{margin-top:1.1rem;font-variant-caps:small-caps;letter-spacing:.22em;
+    color:var(--taupe);font-weight:500;font-size:clamp(1rem,2.6vw,1.15rem)}
+  form{margin-top:clamp(2rem,5vw,2.8rem);width:100%;max-width:440px;text-align:left}
+  .field{margin-bottom:1.6rem}
+  .field label{display:block;font-variant-caps:small-caps;letter-spacing:.18em;
+    color:var(--taupe);font-weight:500;font-size:clamp(.95rem,2.3vw,1.08rem);margin-bottom:.5rem}
+  .field input,.field textarea{width:100%;font-family:var(--serif);font-size:1.2rem;color:var(--serif-ink);
+    background:rgba(255,253,251,.55);border:none;border-bottom:1px solid var(--line);
+    padding:.6rem .2rem;outline:none;transition:border-color .3s ease}
+  .field textarea{resize:vertical;min-height:3.2rem;line-height:1.5}
+  .field input:focus,.field textarea:focus{border-bottom-color:var(--rose)}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(155,126,91,.45);font-style:italic}
+  .submit{display:block;width:100%;margin-top:.5rem;
+    font-family:var(--serif);font-variant-caps:small-caps;letter-spacing:.2em;font-weight:500;
+    font-size:clamp(1.05rem,2.6vw,1.2rem);color:var(--cream);background:var(--rose);
+    border:none;padding:1rem;cursor:pointer;
+    transition:background .35s ease,transform .2s ease,box-shadow .35s ease;
+    box-shadow:0 16px 32px -16px rgba(200,126,138,.75)}
+  .submit:hover{background:var(--ink);box-shadow:0 18px 36px -16px rgba(42,33,31,.55)}
+  .submit:active{transform:scale(.99)}
+  .alt{margin-top:1.2rem;text-align:center;font-style:italic;color:var(--taupe);font-size:1.02rem}
+  .alt a{color:var(--rose);text-decoration:none;border-bottom:1px solid rgba(200,126,138,.4)}
+  .alt a:hover{color:var(--ink)}
+  .signoff{margin-top:clamp(2.4rem,6vw,3.4rem);font-style:italic;color:var(--taupe);font-size:1.1rem}
+  .signoff .stamp{display:block;font-style:normal;font-variant-caps:small-caps;letter-spacing:.28em;
+    color:var(--gold);font-weight:500;margin-top:.8rem;font-size:1rem}
+
+  /* ---------- Indicateur « défilez » ---------- */
+  .scroll-cue{
+    position:absolute;left:50%;bottom:clamp(1.8rem,5vh,3.2rem);transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:.85rem;
+    color:var(--taupe);opacity:0;animation:cueIn 1.4s var(--ease) 1.6s forwards;
+    transition:opacity .5s ease;
+  }
+  .scroll-cue.hidden{opacity:0 !important;pointer-events:none}
+  .scroll-cue .txt{font-variant-caps:small-caps;letter-spacing:.32em;font-size:clamp(.82rem,2vw,.95rem)}
+  .scroll-cue .chev{width:11px;height:11px;border-right:1.4px solid var(--taupe);
+    border-bottom:1.4px solid var(--taupe);transform:rotate(45deg);
+    animation:cueBounce 2s var(--ease) infinite}
+  @keyframes cueIn{to{opacity:.8}}
+  @keyframes cueBounce{0%,100%{transform:rotate(45deg) translate(-2px,-2px)}50%{transform:rotate(45deg) translate(2px,2px)}}
+
+  :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+
+  @media (max-width:560px){
+    .venues{grid-template-columns:1fr;gap:2.4rem;max-width:340px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .petal{display:none}.backdrop::before{animation:none}
+    .fx,.script{opacity:1;transform:none;filter:none;clip-path:none;transition:none}
+    .scroll-cue{animation:none;opacity:.8}.scroll-cue .chev{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<main>
+
+  <!-- 1. OUVERTURE -->
+  <section class="hero" id="s1">
+    <div class="veil"></div>
+    <div class="wrap stack">
+      <img class="bismillah fx" style="--i:0" src="assets/bismillah.png" alt="Bismillah ar-Rahman ar-Rahim">
+      <img class="monogram fx" style="--i:1" src="assets/monogram.png" alt="Monogramme R & C">
+    </div>
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <span class="txt">Faites défiler</span>
+      <span class="chev"></span>
+    </div>
+  </section>
+
+  <!-- 2. CONVIÉS -->
+  <section class="invite" id="s2">
+    <div class="veil"></div>
+    <div class="wrap">
+      <h2 class="script" style="--i:0">Vous êtes<br>cordialement<br>conviés</h2>
+    </div>
+  </section>
+
+  <!-- 3. MARIÉS -->
+  <section class="couple" id="s3">
+    <div class="veil"></div>
+    <div class="wrap">
+      <p class="eyebrow fx" style="--i:0">À célébrer notre mariage</p>
+      <h1 class="names script" style="--i:1">Chifaâ<span class="amp">&amp;</span>Rayan</h1>
+    </div>
+  </section>
+
+  <!-- 4. HADITH -->
+  <section class="hadith" id="s4">
+    <div class="veil"></div>
+    <div class="wrap">
+      <p class="quote fx" style="--i:0">« Il n'a pas été constaté de meilleure chose que le mariage pour deux personnes qui s'aiment »</p>
+      <p class="attrib fx" style="--i:1">Le Prophète Muhammad <span class="pbuh">&#xFDFA;</span></p>
+      <p class="ar fx" style="--i:2" lang="ar" dir="rtl">لم يتم العثور على شيء أفضل من الزواج لشخصين يحبان بعضهما البعض</p>
+    </div>
+  </section>
+
+  <!-- 5. SAVE THE DATE -->
+  <section class="save" id="s5">
+    <div class="veil"></div>
+    <div class="wm-layer" aria-hidden="true"><div class="watermark" data-wm="save">Save the date</div></div>
+    <div class="wrap">
+      <h2 class="script" style="--i:0">Save the date</h2>
+      <p class="date caps fx" style="--i:1">Samedi 19 Septembre 2026</p>
+      <div class="flourish fx" style="--i:2"><span class="l"></span><span class="d"></span><span class="l r"></span></div>
+      <div class="venues">
+        <div class="venue fx" style="--i:3">
+          <span class="vlabel">Cérémonie civile</span>
+          <span class="vtime">16:00</span>
+          <span class="vline">Mairie de Villeurbanne</span>
+          <span class="vline soft">Place du Dr Lazare Goujon</span>
+          <span class="vline soft">69100 Villeurbanne</span>
+        </div>
+        <div class="venue fx" style="--i:4">
+          <span class="vlabel">Réception</span>
+          <span class="vtime">18:00</span>
+          <span class="vline">Château de Saint Priest</span>
+          <span class="vline soft">2 rue de l'Égalité</span>
+          <span class="vline soft">69800 Saint Priest</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TIMELINE -->
+  <section class="timeline" id="s6">
+    <div class="veil"></div>
+    <div class="wrap">
+      <h2 class="script" style="--i:0">Timeline</h2>
+      <ul class="tl">
+        <li class="tl-item fx" style="--i:1">
+          <span class="tl-time">15:00</span>
+          <div class="tl-body"><h3>Le cortège s'élance</h3><p>Adresse communiquée ultérieurement</p></div>
+        </li>
+        <li class="tl-item fx" style="--i:2">
+          <span class="tl-time">16:00</span>
+          <div class="tl-body"><h3>Célébration du mariage civil</h3><p>Mairie de Villeurbanne</p></div>
+        </li>
+        <li class="tl-item fx" style="--i:3">
+          <span class="tl-time">17:00</span>
+          <div class="tl-body"><h3>Cocktail & séance photo</h3><p>Parc du Château de Saint Priest</p></div>
+        </li>
+        <li class="tl-item fx" style="--i:4">
+          <span class="tl-time">18:00</span>
+          <div class="tl-body"><h3>Réception au château</h3></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. RSVP -->
+  <section class="rsvp" id="s7">
+    <div class="veil"></div>
+    <div class="wm-layer" aria-hidden="true"><div class="watermark" data-wm="rsvp">Merci</div></div>
+    <div class="wrap">
+      <h2 class="script" style="--i:0">Confirmez votre présence</h2>
+      <p class="lead fx" style="--i:1">Pour nous aider à préparer cette journée, merci de confirmer votre venue.</p>
+      <p class="deadline fx" style="--i:2">Avant le 15 août 2026</p>
+
+      <form id="rsvpForm" class="fx" style="--i:3">
+        <div class="field">
+          <label for="count">Nombre de personnes</label>
+          <input type="number" id="count" name="count" min="1" inputmode="numeric" placeholder="2" required>
+        </div>
+        <div class="field">
+          <label for="guests">Noms et prénoms</label>
+          <textarea id="guests" name="guests" placeholder="Chifaâ Hariri, Rayan Faouzi…" required></textarea>
+        </div>
+        <button type="submit" class="submit">Confirmer notre présence</button>
+        <p class="alt">ou par mail — <a href="mailto:CHIF.HRF@gmail.com?subject=Confirmation%20de%20pr%C3%A9sence%20%E2%80%94%20Mariage%20Chifa%C3%A2%20%26%20Rayan">CHIF.HRF@gmail.com</a></p>
+      </form>
+
+      <p class="signoff fx" style="--i:4">
+        Au plaisir de vous compter parmi nous
+        <span class="stamp">Chifaâ &amp; Rayan · 19.09.2026</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ---- Pétales ----
+  (function(){
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var wrap=document.getElementById('petals'),N=13;
+    for(var i=0;i<N;i++){
+      var p=document.createElement('div');p.className='petal';
+      var s=8+Math.random()*11;
+      p.style.left=(Math.random()*100)+'vw';
+      p.style.width=s+'px';p.style.height=(s*0.85)+'px';
+      p.style.opacity=0.3+Math.random()*0.35;
+      p.style.animationDuration=(12+Math.random()*12)+'s';
+      p.style.animationDelay=(-Math.random()*22)+'s';
+      p.style.background=['#F1D1DB','#E6B7C2','#F6DDE4'][Math.floor(Math.random()*3)];
+      wrap.appendChild(p);
+    }
+  })();
+
+  // ---- Position + parallaxe des watermarks ----
+  (function(){
+    var wms=document.querySelectorAll('.watermark');
+    function place(){
+      wms.forEach(function(w){
+        var vw=Math.min(window.innerWidth,900);
+        w.style.fontSize=(vw*0.42)+'px';
+        w.style.top='50%'; w.style.left='50%';
+      });
+    }
+    place(); window.addEventListener('resize',place,{passive:true});
+    var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cue=document.getElementById('scrollCue');
+    if(reduce){ wms.forEach(function(w){w.style.transform='translate(-50%,-50%)'}); }
+    var ticking=false;
+    function onScroll(){
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(function(){
+        var y=window.scrollY||window.pageYOffset;
+        if(cue){ if(y>40) cue.classList.add('hidden'); else cue.classList.remove('hidden'); }
+        if(!reduce){
+          var vh=window.innerHeight;
+          for(var i=0;i<wms.length;i++){
+            var w=wms[i], r=w.parentElement.getBoundingClientRect();
+            var prog=(r.top+r.height/2-vh/2)/vh;
+            w.style.transform='translate(-50%,-50%) translateY('+(prog*-36)+'px) rotate(-4deg)';
+          }
+        }
+        ticking=false;
+      });
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  })();
+
+  // ---- Reveal au scroll ----
+  (function(){
+    var secs=document.querySelectorAll('main section');
+    function showAll(){secs.forEach(function(s){s.classList.add('visible')})}
+    if(location.search.indexOf('shot')!==-1){showAll();return;}
+    if(!('IntersectionObserver' in window)){showAll();return;}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target);}
+      });
+    },{threshold:.24});
+    secs.forEach(function(s){io.observe(s)});
+    requestAnimationFrame(function(){var h=document.getElementById('s1');if(h)h.classList.add('visible');});
+  })();
+
+  // ---- RSVP -> mailto ----
+  (function(){
+    var form=document.getElementById('rsvpForm');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var count=document.getElementById('count').value.trim();
+      var guests=document.getElementById('guests').value.trim();
+      var subject="Confirmation de présence — Mariage Chifaâ & Rayan";
+      var body="Bonjour Chifaâ et Rayan,\n\nNous confirmons notre présence à votre mariage le samedi 19 septembre 2026.\n\nNombre de personnes : "+count+"\nNoms et prénoms : "+guests+"\n\nAvec toute notre affection.";
+      window.location.href="mailto:CHIF.HRF@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    });
+  })();
+</script>
+</body>
+</html>
