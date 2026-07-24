@@ -102,10 +102,10 @@
   /* ---------- Reveal signature : calligraphie qui s'écrit ---------- */
   /* insets négatifs = la zone révélée déborde de la boîte -> les déliés ne sont JAMAIS coupés */
   .script{
-    font-family:var(--script);color:var(--ink);font-weight:400;line-height:1.2;
+    font-family:var(--script);color:var(--ink);font-weight:400;line-height:1.32;
     -webkit-font-smoothing:antialiased;
-    padding:.12em .18em;
-    clip-path:inset(-0.5em 100% -0.6em -0.4em);
+    padding:.18em .1em;
+    clip-path:inset(-1.6em 100% -1.6em -1.6em);
     opacity:0;transform:translateY(10px);
     transition:
       clip-path 2s var(--ink-wipe),
@@ -114,7 +114,7 @@
     transition-delay:calc(var(--i,0) * 240ms);
     will-change:clip-path,opacity;
   }
-  .visible .script{clip-path:inset(-0.5em -0.4em -0.6em -0.4em);opacity:1;transform:none}
+  .visible .script{clip-path:inset(-1.6em -1.6em -1.6em -1.6em);opacity:1;transform:none}
 
   /* ---------- Typo : petites capitales serif ---------- */
   .caps{
@@ -141,11 +141,11 @@
   .hero .stack{display:flex;flex-direction:column;align-items:center;gap:0}
 
   /* ================= 2. CONVIÉS ================= */
-  .invite .script{font-size:clamp(2.6rem,9.5vw,5.4rem)}
+  .invite .script{font-size:clamp(2rem,7.6vw,5.4rem)}
 
   /* ================= 3. MARIÉS ================= */
   .couple .eyebrow{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
-  .names{font-size:clamp(3.4rem,14vw,7rem);color:var(--ink)}
+  .names{font-size:clamp(2.9rem,12vw,7rem);color:var(--ink)}
   .names .amp{display:block;font-size:.6em;color:var(--gold);margin:.02em 0}
 
   /* ================= 4. HADITH ================= */
@@ -160,7 +160,7 @@
     font-size:clamp(1.3rem,3.6vw,1.7rem);line-height:1.9;margin-top:1.8rem;max-width:26ch;text-wrap:balance}
 
   /* ================= 5. SAVE THE DATE ================= */
-  .save .script{font-size:clamp(3rem,11vw,6.2rem)}
+  .save .script{font-size:clamp(2.5rem,9vw,6.2rem)}
   .save .date{font-size:clamp(1.5rem,4.6vw,2.35rem);letter-spacing:.14em;margin-top:1.4rem}
   .venues{
     display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,6vw,4rem);
@@ -176,7 +176,7 @@
   .venue .vline.soft{color:var(--taupe)}
 
   /* ================= 6. TIMELINE ================= */
-  .timeline .script{font-size:clamp(2.8rem,10.5vw,5.6rem);margin-bottom:clamp(2.4rem,6vw,3.6rem)}
+  .timeline .script{font-size:clamp(2.5rem,9.5vw,5.6rem);margin-bottom:clamp(2.4rem,6vw,3.6rem)}
   .tl{list-style:none;width:100%;max-width:540px;text-align:left}
   .tl-item{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.1rem,3vw,1.8rem);
     padding:clamp(1rem,3vw,1.4rem) 0;align-items:baseline;border-top:1px solid var(--line)}
@@ -190,30 +190,69 @@
     font-size:clamp(.98rem,2.5vw,1.1rem);margin-top:.2rem}
 
   /* ================= 7. RSVP ================= */
-  .rsvp .script{font-size:clamp(2.6rem,9.5vw,5rem);margin-bottom:clamp(1.8rem,4vw,2.4rem)}
+  .rsvp .script{font-size:clamp(2rem,7.2vw,5rem);margin-bottom:clamp(1.8rem,4vw,2.4rem)}
   .rsvp .lead{font-size:clamp(1.2rem,3.2vw,1.5rem);color:var(--serif-ink);
     line-height:1.5;text-wrap:balance;max-width:34ch}
   .rsvp .deadline{margin-top:1.1rem;font-variant-caps:small-caps;letter-spacing:.22em;
     color:var(--taupe);font-weight:500;font-size:clamp(1rem,2.6vw,1.15rem)}
-  form{margin-top:clamp(2rem,5vw,2.8rem);width:100%;max-width:440px;text-align:left}
-  .field{margin-bottom:1.6rem}
-  .field label{display:block;font-variant-caps:small-caps;letter-spacing:.18em;
-    color:var(--taupe);font-weight:500;font-size:clamp(.95rem,2.3vw,1.08rem);margin-bottom:.5rem}
-  .field input,.field textarea{width:100%;font-family:var(--serif);font-size:1.2rem;color:var(--serif-ink);
-    background:rgba(255,253,251,.55);border:none;border-bottom:1px solid var(--line);
-    padding:.6rem .2rem;outline:none;transition:border-color .3s ease}
-  .field textarea{resize:vertical;min-height:3.2rem;line-height:1.5}
-  .field input:focus,.field textarea:focus{border-bottom-color:var(--rose)}
-  .field input::placeholder,.field textarea::placeholder{color:rgba(155,126,91,.45);font-style:italic}
-  .submit{display:block;width:100%;margin-top:.5rem;
-    font-family:var(--serif);font-variant-caps:small-caps;letter-spacing:.2em;font-weight:500;
-    font-size:clamp(1.05rem,2.6vw,1.2rem);color:var(--cream);background:var(--rose);
-    border:none;padding:1rem;cursor:pointer;
-    transition:background .35s ease,transform .2s ease,box-shadow .35s ease;
-    box-shadow:0 16px 32px -16px rgba(200,126,138,.75)}
-  .submit:hover{background:var(--ink);box-shadow:0 18px 36px -16px rgba(42,33,31,.55)}
+  /* ---- Formulaire RSVP (pensé conversion) ---- */
+  form{margin-top:clamp(2rem,5vw,2.8rem);width:100%;max-width:460px;text-align:left;
+    display:flex;flex-direction:column;gap:clamp(1.5rem,4vw,2rem)}
+  .q-label{display:block;text-align:center;font-variant-caps:small-caps;letter-spacing:.16em;
+    color:var(--serif-ink);font-weight:500;font-size:clamp(1.05rem,2.8vw,1.25rem);margin-bottom:1rem}
+
+  /* Présence : deux grands boutons */
+  .pills{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .pill{position:relative;cursor:pointer;text-align:center;
+    border:1.5px solid var(--line);border-radius:2px;
+    padding:clamp(.85rem,3vw,1.05rem) .6rem;
+    background:rgba(255,253,251,.5);
+    transition:border-color .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+  .pill input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .pill span{font-family:var(--serif);font-variant-caps:small-caps;letter-spacing:.1em;
+    font-size:clamp(1rem,2.6vw,1.15rem);color:var(--serif-ink);line-height:1.2}
+  .pill.is-on{border-color:var(--rose);background:rgba(200,126,138,.12);
+    box-shadow:0 10px 24px -16px rgba(200,126,138,.7)}
+  .pill.is-on span{color:var(--rose)}
+  .pill:hover{border-color:var(--rose)}
+
+  /* Stepper nombre de personnes */
+  .stepper{display:flex;align-items:center;justify-content:center;gap:1.1rem}
+  .step{width:clamp(46px,13vw,54px);height:clamp(46px,13vw,54px);flex:0 0 auto;
+    border:1.5px solid var(--line);background:rgba(255,253,251,.5);border-radius:50%;
+    font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--rose);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding-bottom:.12em;
+    transition:border-color .25s ease,background .25s ease,transform .12s ease}
+  .step:hover{border-color:var(--rose);background:rgba(200,126,138,.1)}
+  .step:active{transform:scale(.92)}
+  .stepper .count{width:2.6em;text-align:center;font-family:var(--serif);font-weight:500;
+    font-size:clamp(2rem,7vw,2.6rem);color:var(--serif-ink);border:none;background:transparent;
+    outline:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+  .stepper .count::-webkit-outer-spin-button,.stepper .count::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+  /* Champ noms */
+  .names-field textarea{width:100%;font-family:var(--serif);font-size:1.15rem;color:var(--serif-ink);
+    background:rgba(255,253,251,.6);border:1.5px solid var(--line);border-radius:2px;
+    padding:.85rem .9rem;outline:none;resize:vertical;min-height:5rem;line-height:1.6;
+    transition:border-color .25s ease,box-shadow .25s ease}
+  .names-field textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(200,126,138,.12)}
+  .names-field textarea::placeholder{color:rgba(155,126,91,.5);font-style:italic}
+  .hint{display:block;margin-top:.5rem;text-align:center;font-style:italic;
+    color:var(--taupe);font-size:.92rem}
+
+  .yes-only{display:flex;flex-direction:column;gap:clamp(1.5rem,4vw,2rem);
+    overflow:hidden;transition:max-height .45s var(--ease),opacity .35s ease,margin .35s ease}
+  .yes-only[hidden]{display:flex;max-height:0;opacity:0;margin:-1rem 0 0;pointer-events:none}
+
+  .submit{display:block;width:100%;
+    font-family:var(--serif);font-variant-caps:small-caps;letter-spacing:.18em;font-weight:500;
+    font-size:clamp(1.1rem,3vw,1.3rem);color:var(--cream);background:var(--rose);
+    border:none;border-radius:2px;padding:clamp(1rem,3.4vw,1.2rem);cursor:pointer;
+    transition:background .35s ease,transform .12s ease,box-shadow .35s ease;
+    box-shadow:0 16px 32px -16px rgba(200,126,138,.8)}
+  .submit:hover{background:var(--ink);box-shadow:0 18px 38px -16px rgba(42,33,31,.55)}
   .submit:active{transform:scale(.99)}
-  .alt{margin-top:1.2rem;text-align:center;font-style:italic;color:var(--taupe);font-size:1.02rem}
+  .alt{text-align:center;font-style:italic;color:var(--taupe);font-size:1.02rem;margin-top:-.4rem}
   .alt a{color:var(--rose);text-decoration:none;border-bottom:1px solid rgba(200,126,138,.4)}
   .alt a:hover{color:var(--ink)}
   .signoff{margin-top:clamp(2.4rem,6vw,3.4rem);font-style:italic;color:var(--taupe);font-size:1.1rem}
@@ -357,16 +396,32 @@
       <p class="lead fx" style="--i:1">Pour nous aider à préparer cette journée, merci de confirmer votre venue.</p>
       <p class="deadline fx" style="--i:2">Avant le 15 août 2026</p>
 
-      <form id="rsvpForm" class="fx" style="--i:3">
-        <div class="field">
-          <label for="count">Nombre de personnes</label>
-          <input type="number" id="count" name="count" min="1" inputmode="numeric" placeholder="2" required>
+      <form id="rsvpForm" class="fx" style="--i:3" novalidate>
+        <div class="rsvp-q">
+          <span class="q-label">Serez-vous des nôtres ?</span>
+          <div class="pills" role="radiogroup" aria-label="Votre présence">
+            <label class="pill is-on"><input type="radio" name="attend" value="oui" checked><span>Oui, avec joie</span></label>
+            <label class="pill"><input type="radio" name="attend" value="non"><span>Je ne pourrai pas</span></label>
+          </div>
         </div>
-        <div class="field">
-          <label for="guests">Noms et prénoms</label>
-          <textarea id="guests" name="guests" placeholder="Chifaâ Hariri, Rayan Faouzi…" required></textarea>
+
+        <div class="yes-only" id="yesOnly">
+          <div class="rsvp-q">
+            <span class="q-label">Combien serez-vous ?</span>
+            <div class="stepper">
+              <button type="button" class="step" data-step="-1" aria-label="Retirer une personne">&minus;</button>
+              <input class="count" id="count" name="count" type="number" inputmode="numeric" value="2" min="1" max="30" aria-label="Nombre de personnes">
+              <button type="button" class="step" data-step="1" aria-label="Ajouter une personne">+</button>
+            </div>
+          </div>
+          <div class="rsvp-q names-field">
+            <label class="q-label" for="guests">Prénom et nom de chaque invité</label>
+            <textarea id="guests" name="guests" rows="3" placeholder="Un prénom et nom par ligne"></textarea>
+            <span class="hint">Pour qu'on prépare vos places et le plan de table.</span>
+          </div>
         </div>
-        <button type="submit" class="submit">Confirmer notre présence</button>
+
+        <button type="submit" class="submit" id="rsvpSubmit">Je confirme notre présence</button>
         <p class="alt">ou par mail — <a href="mailto:CHIF.HRF@gmail.com?subject=Confirmation%20de%20pr%C3%A9sence%20%E2%80%94%20Mariage%20Chifa%C3%A2%20%26%20Rayan">CHIF.HRF@gmail.com</a></p>
       </form>
 
@@ -447,15 +502,51 @@
     requestAnimationFrame(function(){var h=document.getElementById('s1');if(h)h.classList.add('visible');});
   })();
 
-  // ---- RSVP -> mailto ----
+  // ---- RSVP : présence, stepper, mailto ----
   (function(){
     var form=document.getElementById('rsvpForm');
+    if(!form) return;
+    var yesOnly=document.getElementById('yesOnly');
+    var submit=document.getElementById('rsvpSubmit');
+    var countEl=document.getElementById('count');
+    var guestsEl=document.getElementById('guests');
+    var pills=form.querySelectorAll('.pill');
+
+    function attending(){var r=form.querySelector('input[name="attend"]:checked');return !r||r.value==='oui';}
+    function syncUI(){
+      var yes=attending();
+      pills.forEach(function(p){p.classList.toggle('is-on', p.querySelector('input').checked);});
+      if(yes){yesOnly.hidden=false;submit.textContent='Je confirme notre présence';}
+      else{yesOnly.hidden=true;submit.textContent='Envoyer mes excuses';}
+    }
+    form.querySelectorAll('input[name="attend"]').forEach(function(r){r.addEventListener('change',syncUI);});
+    syncUI();
+
+    // Stepper
+    function clampCount(){
+      var v=parseInt(countEl.value,10); if(isNaN(v))v=1;
+      v=Math.max(1,Math.min(30,v)); countEl.value=v; return v;
+    }
+    form.querySelectorAll('.step').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        countEl.value=(parseInt(countEl.value,10)||1)+parseInt(btn.dataset.step,10);
+        clampCount();
+      });
+    });
+    countEl.addEventListener('change',clampCount);
+
     form.addEventListener('submit',function(e){
       e.preventDefault();
-      var count=document.getElementById('count').value.trim();
-      var guests=document.getElementById('guests').value.trim();
       var subject="Confirmation de présence — Mariage Chifaâ & Rayan";
-      var body="Bonjour Chifaâ et Rayan,\n\nNous confirmons notre présence à votre mariage le samedi 19 septembre 2026.\n\nNombre de personnes : "+count+"\nNoms et prénoms : "+guests+"\n\nAvec toute notre affection.";
+      var body;
+      if(attending()){
+        var count=clampCount();
+        var guests=guestsEl.value.trim();
+        if(!guests){ guestsEl.focus(); guestsEl.style.borderColor='var(--rose)'; return; }
+        body="Bonjour Chifaâ et Rayan,\n\nC'est avec joie que nous confirmons notre présence à votre mariage, le samedi 19 septembre 2026.\n\nNombre de personnes : "+count+"\nInvité(s) : "+guests+"\n\nAvec toute notre affection.";
+      }else{
+        body="Bonjour Chifaâ et Rayan,\n\nMerci infiniment pour votre invitation au mariage du 19 septembre 2026. Malheureusement, nous ne pourrons pas être présents.\n\nNous vous souhaitons une merveilleuse journée.";
+      }
       window.location.href="mailto:CHIF.HRF@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
     });
   })();
